@@ -23,8 +23,7 @@ Sistema IoT ciberfísico para el monitoreo y control autónomo de un contenedor 
 12. [Instalación y ejecución](#12-instalación-y-ejecución)
 13. [Consultas](#13-consultas)
 14. [Pruebas finales](#14-pruebas-finales)
-15. [Limitaciones](#15-limitaciones)
-16. [Cumplimiento y entregables](#16-cumplimiento-y-entregables)
+
 
 ## 1. Descripción y objetivos
 
