@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "author": "Smart Waste Management - UTP",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-pi-pico-w",
+      "id": "pico",
+      "top": 0,
+      "left": 0,
+      "attrs": { "env": "micropython-20260406-v1.28.0" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic",
+      "top": -209.7,
+      "left": 101.5,
+      "attrs": { "distance": "100" }
+    },
+    { "type": "wokwi-dht22", "id": "dht", "top": 170.7, "left": 246, "rotate": 180, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir", "top": -82.4, "left": 299.82, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo", "top": 197.8, "left": 97, "rotate": 90, "attrs": {} },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb",
+      "top": 196,
+      "left": -94.9,
+      "attrs": { "common": "cathode" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 201.6,
+      "left": 67.2,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "echo_r1",
+      "top": -72,
+      "left": 9.05,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "echo_r2",
+      "top": -4.8,
+      "left": -77.35,
+      "rotate": 90,
+      "attrs": { "value": "2000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "dht_pullup",
+      "top": 118.6,
+      "left": 277.55,
+      "rotate": 270,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "red_res",
+      "top": 283.2,
+      "left": -67.75,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "green_res",
+      "top": 283.2,
+      "left": -48.55,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "blue_res",
+      "top": 283.2,
+      "left": -29.35,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text1",
+      "top": 153.6,
+      "left": -201.6,
+      "attrs": { "text": "RGB LED\nIndicadores de estado" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text2",
+      "top": 268.8,
+      "left": 28.8,
+      "attrs": { "text": "       BUZZER\nAlarmas sonoras" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text3",
+      "top": 345.6,
+      "left": 134.4,
+      "attrs": { "text": "SERVO MOTOR\nApertura de tapa" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text4",
+      "top": 288,
+      "left": 249.6,
+      "attrs": { "text": "DHT22\nTemperatura y humedad" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text5",
+      "top": -192,
+      "left": 278.4,
+      "attrs": { "text": "HC-SR04\nSensor ultrasónico" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text6",
+      "top": -57.6,
+      "left": 393.6,
+      "attrs": { "text": "PIR MOTION SENSOR\nDetección de movimiento" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text7",
+      "top": 297.6,
+      "left": -163.2,
+      "attrs": { "text": "3-R 220Ω\nPara proteger el LED" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text8",
+      "top": -115.2,
+      "left": -384,
+      "attrs": {
+        "text": "1-R 1kΩ\nCompleta el divisor de tensión\nPara proteger la entrada GPIO4 de la Raspberry Pi Pico W"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text9",
+      "top": -19.2,
+      "left": -374.4,
+      "attrs": {
+        "text": "1-R 2kΩ\nCompleta el divisor de tensión\nReducen los 5 V a casi 3.3 V para proteger la placa"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text10",
+      "top": 96,
+      "left": 316.8,
+      "attrs": { "text": "1-R 10kΩ\nPull-up del sensor DHT22\nEvita lecturas incorrectas" }
+    }
+  ],
+  "connections": [
+    [ "pico:GP3", "ultrasonic:TRIG", "green", [] ],
+    [ "pico:VBUS", "ultrasonic:VCC", "red", [] ],
+    [ "pico:GND.1", "ultrasonic:GND", "black", [] ],
+    [ "ultrasonic:ECHO", "echo_r1:1", "blue", [] ],
+    [ "echo_r1:2", "pico:GP4", "blue", [] ],
+    [ "echo_r2:1", "echo_r1:2", "blue", [] ],
+    [ "echo_r2:2", "pico:GND.1", "black", [] ],
+    [ "pico:GP2", "dht:SDA", "green", [] ],
+    [ "pico:3V3", "dht:VCC", "red", [] ],
+    [ "pico:GND.1", "dht:GND", "black", [] ],
+    [ "dht:SDA", "dht_pullup:1", "green", [] ],
+    [ "dht_pullup:2", "pico:3V3", "red", [] ],
+    [ "pico:GP5", "pir:OUT", "green", [] ],
+    [ "pico:VBUS", "pir:VCC", "red", [] ],
+    [ "pico:GND.1", "pir:GND", "black", [] ],
+    [ "pico:GP6", "servo:PWM", "green", [] ],
+    [ "pico:VBUS", "servo:V+", "red", [] ],
+    [ "pico:GND.1", "servo:GND", "black", [] ],
+    [ "pico:GP10", "red_res:1", "red", [] ],
+    [ "red_res:2", "rgb:R", "red", [] ],
+    [ "pico:GP11", "green_res:1", "green", [] ],
+    [ "green_res:2", "rgb:G", "green", [] ],
+    [ "pico:GP12", "blue_res:1", "blue", [] ],
+    [ "blue_res:2", "rgb:B", "blue", [] ],
+    [ "rgb:COM", "pico:GND.1", "black", [] ],
+    [ "pico:GP13", "buzzer:1", "purple", [] ],
+    [ "pico:GND.1", "buzzer:2", "black", [] ]
+  ],
+  "dependencies": {}
+}

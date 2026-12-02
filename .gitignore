@@ -1,0 +1,61 @@
+
+# ==========================================
+# SMART WASTE MANAGEMENT
+# GITIGNORE
+# ==========================================
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Credenciales privadas
+.env
+.env.*
+!.env.example
+wokwi/**/config.py
+.streamlit/secrets.toml
+
+# Bases de datos locales
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Archivos de almacenamiento resiliente
+lecturas_pendientes.jsonl
+lecturas_temporal.jsonl
+sesion.txt
+sesion_temporal.txt
+
+# Archivos de registro
+*.log
+
+# Reportes generados
+SmartWasteManagement_*.xlsx
+SmartWasteManagement_*.pdf
+
+# Copias de seguridad
+*.zip
+*.bak
+
+# Configuracion local del editor
+.vscode/
+.idea/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Enlace privado del proyecto Wokwi
+wokwi/**/wokwi-project.txt
