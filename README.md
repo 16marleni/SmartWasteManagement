@@ -48,7 +48,6 @@ Objetivos específicos:
 | Yomayri Martínez | 8-1026-1938 | Tema asignado: backend, MQTT, TLS, SQLite, POO y consultas. |
 | Carolina Rodríguez | 8-963-2307 | Tema asignado: Streamlit, ThingSpeak, TalkBack y reportes. |
 
-Las asignaciones de sustentación no constituyen evidencia de contribuciones de programación.
 
 ## 3. Arquitectura IoT
 
@@ -407,57 +406,8 @@ Las pruebas funcionales e integración fueron confirmadas por el equipo durante 
 
 ### Evidencias visuales
 
-Los diagramas Mermaid anteriores son renderizables en GitHub. Las capturas seleccionadas del funcionamiento real del proyecto se encuentran en la carpeta [docs/imagenes](docs/imagenes/). Estas evidencias complementan la documentación técnica y pueden consultarse directamente en el repositorio. Se mantienen como archivos independientes, sin insertarlas en el README. Antes de publicar, verificar que no contengan contraseñas ni claves API visibles.
+Los diagramas Mermaid anteriores son renderizables en GitHub. Las capturas seleccionadas del funcionamiento real del proyecto se encuentran en la carpeta [docs/imagenes](docs/imagenes/). Estas evidencias complementan la documentación técnica y pueden consultarse directamente en el repositorio. Se mantienen como archivos independientes, sin insertarlas en el README.
 
-## 15. Limitaciones
-
-- Simulación, no validación eléctrica ni despliegue industrial real.
-- Diferencia observada entre reloj simulado y recepción; no se ha aislado su causa. La actividad reciente es un indicador indirecto de comunicación, no prueba de conectividad física.
-- Cola limitada a 300 lecturas; operaciones de red bloqueantes pueden retrasar muestreo. No se garantiza recuperación tras reinicio de simulación ni ante corrupción de archivos.
-- Identidades diferenciadas en reinicios probados; no garantía matemática de unicidad ante cualquier reinicio offline.
-- QoS 1 admite duplicados; deduplicación en SQLite. PUBACK no equivale a confirmación extremo a extremo.
-- Comandos QoS 0 y TalkBack sin garantía de ejecución; comprobar respuesta.
-- Los eventos históricos no se reconstruyen a partir de lecturas recuperadas.
-- Credenciales privadas excluidas mediante `.gitignore`; comprobar también archivos rastreados e historial Git. Rotar credenciales expuestas y revisar `wokwi-project.txt` y ZIP antes de compartir.
-
-Mejoras futuras: sincronización periódica del reloj, confirmación de persistencia extremo a extremo, recuperación de archivos dañados, pruebas automatizadas y validación en hardware físico.
-
-## 16. Cumplimiento y entregables
-
-Matriz basada en el documento Proyecto Final – Desarrollo de Software VIII (UTP).
-
-| Requisito | Evidencia de implementación |
-|---|---|
-| Escenario IoT ciberfísico | Smart Waste Management, arquitectura y flujo anteriores. |
-| Wokwi, Pico W y MicroPython | Subcarpeta Wokwi y diagram.json. |
-| Tres sensores y tres actuadores | Tabla GPIO, sensors.py y actuators.py. |
-| Código modular documentado, GPIO y control reactivo | Módulos de firmware y lógica de estados. |
-| Eventos, IRQ y temporizadores asíncronos | sensors.py, timers.py y callbacks MQTT. |
-| Lecturas en tiempo real | Ciclo de adquisición y reportes periódicos. |
-| MQTT | Clientes MicroPython y Python, EMQX TLS. |
-| Base de datos, timestamps, eventos y comandos | schema.sql, database.py, models.py. |
-| Consultas históricas | consultar.py, data_service.py y dashboard. |
-| Almacenamiento local resiliente | storage.py y telemetry.py. |
-| Cloud, visualización y comandos bidireccionales | ThingSpeak, TalkBack y Streamlit. |
-
-### Lista de entrega
-
-- [x] Código fuente desarrollado y dependencias documentadas.
-- [x] Scripts SQL y descripción de arquitectura y flujo de datos.
-- [x] README con configuración cloud, ejecución y pruebas.
-- [x] Evidencias visuales recopiladas en `docs/imagenes/`, según confirmación del equipo.
-- [ ] Preparar ZIP Wokwi de entrega sin credenciales expuestas.
-- [ ] Confirmar aportes reales de cada participante en la entrega privada y en requirements.txt según indicación docente.
-- [ ] Publicar código en GitHub y entregar en Teams.
-- [ ] Sustentación oral.
-
-| Criterio docente | Peso |
-|---|---:|
-| Funcionamiento completo | 30 % |
-| Calidad del código | 10 % |
-| Integración | 5 % |
-| Documentación | 5 % |
-| Sustentación | 50 % |
 
 ## Conclusión
 
