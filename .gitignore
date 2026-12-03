@@ -59,3 +59,8 @@ desktop.ini
 
 # Enlace privado del proyecto Wokwi
 wokwi/**/wokwi-project.txt
+
+# Respaldos y recuperacion de SQLite
+backend/backups/
+backend/cuarentena/
+backend/restauracion_*.tmp

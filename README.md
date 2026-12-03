@@ -280,6 +280,40 @@ SELECT * FROM eventos ORDER BY id_evento DESC LIMIT 20;
 
 La cola admite hasta 300 lecturas; al alcanzar el límite se descarta la más antigua. PUBACK confirma recepción por el broker, no una transacción SQLite. La solución demuestra recuperación ante cortes de red, no garantía absoluta frente a apagados o fallos de almacenamiento.
 
+Resiliencia de almacenamiento y recuperación de SQLite
+
+El sistema incorpora un servicio automatizado de respaldo y recuperación de la base de datos SQLite, implementado mediante la clase BackupService en el módulo backend/backup_service.py.
+
+Características
+
+Verificación de integridad mediante PRAGMA integrity_check.
+
+Generación de respaldos consistentes mediante la API sqlite3.Connection.backup().
+
+Creación de un respaldo al iniciar el backend.
+
+Respaldos automáticos cada 300 segundos.
+
+Conservación de los cinco respaldos válidos más recientes.
+
+Ejecución de respaldos en segundo plano mediante threading.
+
+Recuperación automática del último respaldo válido al iniciar el backend.
+
+Preservación de archivos corruptos en un directorio de cuarentena.
+
+Detención segura cuando no existe un respaldo válido para recuperar una base de datos corrupta.
+
+Pruebas de recuperación
+
+El módulo backend/test_backup.py permite simular la corrupción de una base de datos independiente, sin modificar la base de datos original.
+
+Durante las pruebas se restauró una base de datos con 1,539 lecturas, 84 eventos y un contenedor, verificando su integridad y la conservación de las cantidades de registros.
+
+Para ejecutar la prueba:
+
+python backend/test_backup.py
+
 ## 10. Configuración cloud
 
 ### EMQX Cloud

@@ -67,6 +67,22 @@ DATABASE_PATH = BASE_DIR / os.getenv(
 
 SCHEMA_PATH = BASE_DIR / "schema.sql"
 
+
+# ==========================================
+# CONFIGURACION DE RESPALDO Y RECUPERACION
+# ==========================================
+
+BACKUP_DIR = BASE_DIR / "backups"
+
+QUARANTINE_DIR = BASE_DIR / "cuarentena"
+
+# Intervalo de respaldo en segundos.
+BACKUP_INTERVAL = 300
+
+# Cantidad maxima de respaldos conservados.
+BACKUP_MAX_FILES = 5
+
+
 # ==========================================
 # CONFIGURACION THINGSPEAK
 # ==========================================
