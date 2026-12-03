@@ -271,6 +271,8 @@ SELECT * FROM eventos ORDER BY id_evento DESC LIMIT 20;
 
 ## 9. Resiliencia
 
+## Resiliencia sin conexión
+
 1. La Pico W genera una identidad por dispositivo, sesión y secuencia, con fecha NTP cuando está disponible.
 2. Si no hay conexión, o existe una cola anterior, guarda la lectura en `lecturas_pendientes.jsonl`.
 3. La reconexión es automática. Se reenvía primero la lectura más antigua, marcada como recuperada, conservando identidad y fecha.
@@ -280,39 +282,49 @@ SELECT * FROM eventos ORDER BY id_evento DESC LIMIT 20;
 
 La cola admite hasta 300 lecturas; al alcanzar el límite se descarta la más antigua. PUBACK confirma recepción por el broker, no una transacción SQLite. La solución demuestra recuperación ante cortes de red, no garantía absoluta frente a apagados o fallos de almacenamiento.
 
-Resiliencia de almacenamiento y recuperación de SQLite
+## Resiliencia de almacenamiento y recuperación de SQLite
 
-El sistema incorpora un servicio automatizado de respaldo y recuperación de la base de datos SQLite, implementado mediante la clase BackupService en el módulo backend/backup_service.py.
+El sistema incorpora un servicio automatizado de respaldo y recuperación de la base de datos SQLite, implementado mediante la clase `BackupService` en el módulo `backend/backup_service.py`.
 
-Características
+### Características
 
-Verificación de integridad mediante PRAGMA integrity_check.
+- **Verificación de integridad:** mediante `PRAGMA integrity_check`.
+- **Respaldos consistentes:** mediante la API `sqlite3.Connection.backup()`.
+- **Respaldo inicial:** creación de una copia al iniciar el backend.
+- **Respaldos automáticos:** cada 300 segundos (5 minutos).
+- **Rotación de respaldos:** conservación de los cinco respaldos válidos más recientes.
+- **Procesamiento en segundo plano:** mediante la librería `threading`.
+- **Recuperación automática:** restauración del último respaldo válido al iniciar el backend.
+- **Cuarentena:** preservación de archivos corruptos para su posterior análisis.
+- **Detención segura:** cuando no existe un respaldo válido para recuperar una base de datos corrupta.
 
-Generación de respaldos consistentes mediante la API sqlite3.Connection.backup().
+### Pruebas de recuperación
 
-Creación de un respaldo al iniciar el backend.
+El módulo `backend/test_backup.py` permite simular la corrupción de una base de datos independiente, sin modificar la base de datos original.
 
-Respaldos automáticos cada 300 segundos.
+**Resultados obtenidos:**
 
-Conservación de los cinco respaldos válidos más recientes.
-
-Ejecución de respaldos en segundo plano mediante threading.
-
-Recuperación automática del último respaldo válido al iniciar el backend.
-
-Preservación de archivos corruptos en un directorio de cuarentena.
-
-Detención segura cuando no existe un respaldo válido para recuperar una base de datos corrupta.
-
-Pruebas de recuperación
-
-El módulo backend/test_backup.py permite simular la corrupción de una base de datos independiente, sin modificar la base de datos original.
-
-Durante las pruebas se restauró una base de datos con 1,539 lecturas, 84 eventos y un contenedor, verificando su integridad y la conservación de las cantidades de registros.
+| Prueba | Resultado |
+|---|---|
+| Detección de corrupción | Exitosa |
+| Recuperación automática | Exitosa |
+| Integridad restaurada | Exitosa |
+| Lecturas recuperadas | 1,539 |
+| Eventos recuperados | 84 |
+| Contenedores recuperados | 1 |
+| Archivo corrupto en cuarentena | Exitosa |
+| Base de datos original | Sin modificaciones |
 
 Para ejecutar la prueba:
 
+```bash
 python backend/test_backup.py
+```
+
+### Evidencias
+
+- [Prueba de corrupción y recuperación](docs/imagenes/Resiliencia_y_reportes/recuperacion_base_datos1.png)
+- [Resultados de la recuperación](docs/imagenes/Resiliencia_y_reportes/recuperacion_base_datos2.png)
 
 ## 10. Configuración cloud
 
